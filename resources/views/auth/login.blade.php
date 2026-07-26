@@ -57,12 +57,7 @@
             position: relative;
         }
 
-        .brand-logo-left {
-            width: 72px;
-            height: auto;
-            margin-bottom: 2rem;
-            display: block;
-        }
+
 
         .brand-title {
             font-size: 22px;
@@ -122,8 +117,8 @@
         }
 
         .logo-circle {
-            width: 72px;
-            height: 72px;
+            width: 120px;
+            height: 120px;
             border-radius: 50%;
             border: 1px solid #e2e8f0;
             display: flex;
@@ -134,7 +129,7 @@
         }
 
         .school-logo-right {
-            width: 56px;
+            width: 96px;
             height: auto;
             display: block;
         }
@@ -268,8 +263,6 @@
     <div class="login-wrapper">
         <!-- Left Side: Branding -->
         <div class="brand-section">
-            <img src="{{ asset('images/logo.png') }}" alt="Kibalabag Integrated School seal" class="brand-logo-left" onerror="this.style.display='none';">
-            
             <div class="brand-title">Kibalabag Integrated School</div>
             <div class="brand-subtitle">PTA Fee Management System</div>
             <div class="brand-desc">
