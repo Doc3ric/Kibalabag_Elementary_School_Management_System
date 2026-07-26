@@ -14,9 +14,11 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         :root {
-            --primary: #4f46e5;
-            --primary-hover: #4338ca;
-            --secondary: #0d9488;
+            --primary: #0C447C;
+            --primary-light: #E6F1FB;
+            --primary-dark: #042C53;
+            --accent: #F59E0B;
+            --accent-light: #FEF3C7;
             --text-main: #1e293b;
             --text-muted: #64748b;
         }
@@ -25,8 +27,7 @@
             font-family: 'Outfit', sans-serif;
             margin: 0;
             min-height: 100vh;
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.7) 0%, rgba(30, 27, 75, 0.7) 100%),
-                url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+            background-color: #f0f4f8; /* Soft blue-gray tint to tie into brand */
             display: flex;
             align-items: center;
             justify-content: center;
@@ -35,80 +36,119 @@
 
         .login-wrapper {
             width: 100%;
-            max-width: 1000px;
+            max-width: 900px;
             display: flex;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 24px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
             overflow: hidden;
+            min-height: 550px;
         }
 
         /* Left Side: Branding */
         .brand-section {
-            flex: 1;
+            flex: 1.1;
             padding: 4rem;
             color: white;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            background-color: var(--primary);
             position: relative;
-            background: linear-gradient(135deg, rgba(79, 70, 229, 0.4) 0%, rgba(67, 56, 202, 0.1) 100%);
+        }
+
+        .brand-logo-left {
+            width: 72px;
+            height: auto;
+            margin-bottom: 2rem;
+            display: block;
         }
 
         .brand-title {
-            font-size: 3rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
-            line-height: 1.1;
-            letter-spacing: -0.02em;
-            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            line-height: 1.2;
+            color: #ffffff;
         }
 
         .brand-subtitle {
-            font-size: 1.15rem;
+            font-size: 13px;
+            font-weight: 500;
+            color: #93c5fd;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-desc {
+            font-size: 13px;
             font-weight: 300;
-            opacity: 0.9;
+            color: #bfdbfe;
             line-height: 1.6;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            margin-bottom: 2.5rem;
+            max-width: 90%;
+        }
+
+        .brand-accent-pills {
+            display: flex;
+            gap: 6px;
+        }
+
+        .pill {
+            height: 6px;
+            border-radius: 4px;
+        }
+
+        .pill-gold {
+            width: 24px;
+            background-color: var(--accent);
+        }
+
+        .pill-blue {
+            width: 24px;
+            background-color: #60a5fa;
+            opacity: 0.6;
         }
 
         /* Right Side: Form */
         .form-section {
-            width: 450px;
-            background: rgba(255, 255, 255, 0.95);
+            flex: 1;
             padding: 3.5rem 3rem;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            background: #ffffff;
         }
 
-        .school-logo {
-            height: 110px;
-            width: auto;
+        .logo-circle {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             margin: 0 auto 1.5rem;
-            display: block;
-            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: #f8fafc;
         }
 
-        .school-logo:hover {
-            transform: scale(1.08) rotate(-2deg);
+        .school-logo-right {
+            width: 56px;
+            height: auto;
+            display: block;
         }
 
         .form-title {
-            font-size: 1.8rem;
-            font-weight: 800;
+            font-size: 18px;
+            font-weight: 600;
             color: var(--text-main);
             margin-bottom: 0.2rem;
             text-align: center;
-            letter-spacing: -0.02em;
         }
 
         .form-subtitle {
-            font-size: 0.95rem;
+            font-size: 13px;
             color: var(--text-muted);
             margin-bottom: 2rem;
             text-align: center;
@@ -118,55 +158,48 @@
         .form-floating>label {
             padding: 1rem 1.2rem;
             color: var(--text-muted);
-            font-weight: 500;
+            font-weight: 400;
+            font-size: 14px;
         }
 
         .form-control {
-            border-radius: 14px;
-            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
             padding: 1rem 1.2rem;
-            font-size: 1rem;
+            font-size: 14px;
             transition: all 0.2s ease;
-            background: #f8fafc;
+            background: #ffffff;
             height: calc(3.5rem + 2px);
-            line-height: 1.25;
         }
 
         .form-control:focus {
             border-color: var(--primary);
-            background: white;
-            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+            box-shadow: 0 0 0 3px var(--primary-light);
         }
 
         .form-floating>.form-control:focus~label,
         .form-floating>.form-control:not(:placeholder-shown)~label {
             color: var(--primary);
             transform: scale(0.85) translateY(-0.75rem) translateX(0.15rem);
+            font-weight: 500;
         }
 
         .btn-login {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+            background-color: var(--primary);
             border: none;
             color: white;
-            font-weight: 600;
-            border-radius: 14px;
-            padding: 1rem;
-            font-size: 1.05rem;
+            font-weight: 500;
+            border-radius: 10px;
+            padding: 0.8rem;
+            font-size: 14px;
             width: 100%;
-            transition: all 0.3s ease;
-            margin-top: 1rem;
-            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+            transition: all 0.2s ease;
+            margin-top: 0.5rem;
         }
 
         .btn-login:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(79, 70, 229, 0.4);
+            background-color: var(--primary-dark);
             color: white;
-        }
-
-        .btn-login:active {
-            transform: translateY(0);
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
         }
 
         .form-check-input {
@@ -184,25 +217,47 @@
 
         .form-check-label {
             cursor: pointer;
-            font-size: 0.9rem;
-            color: #475569;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        
+        .forgot-link {
+            font-size: 13px;
+            color: var(--primary);
+            text-decoration: none;
             font-weight: 500;
+        }
+        
+        .forgot-link:hover {
+            text-decoration: underline;
         }
 
         /* Responsive */
-        @media (max-width: 992px) {
+        @media (max-width: 768px) {
+            .login-wrapper {
+                flex-direction: column;
+                max-width: 450px;
+                min-height: auto;
+            }
+
             .brand-section {
-                display: none;
+                padding: 3rem 2rem;
+                align-items: center;
+                text-align: center;
+            }
+
+            .brand-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .brand-accent-pills {
+                justify-content: center;
             }
 
             .form-section {
-                width: 100%;
                 padding: 3rem 2rem;
-                border-radius: 24px;
-            }
-
-            .login-wrapper {
-                max-width: 450px;
             }
         }
     </style>
@@ -213,22 +268,34 @@
     <div class="login-wrapper">
         <!-- Left Side: Branding -->
         <div class="brand-section">
-            <div class="brand-title">Kibalabag<br>Elementary<br>School</div>
-            <div class="brand-subtitle">Streamlining PTA Fee Collections & Management for a stronger, more connected
-                educational community.</div>
+            <img src="{{ asset('images/logo.png') }}" alt="Kibalabag Integrated School seal" class="brand-logo-left" onerror="this.style.display='none';">
+            
+            <div class="brand-title">Kibalabag Integrated School</div>
+            <div class="brand-subtitle">PTA Fee Management System</div>
+            <div class="brand-desc">
+                Streamlining PTA fee collection and reporting for a stronger school community.
+            </div>
+            
+            <div class="brand-accent-pills">
+                <div class="pill pill-gold"></div>
+                <div class="pill pill-blue"></div>
+                <div class="pill pill-blue"></div>
+            </div>
         </div>
 
         <!-- Right Side: Login -->
         <div class="form-section">
-            <img src="{{ asset('images/logo.png') }}" alt="School Logo" class="school-logo"
-                onerror="this.style.display='none';">
+            <div class="logo-circle">
+                <img src="{{ asset('images/logo.png') }}" alt="School Logo" class="school-logo-right"
+                    onerror="this.style.display='none';">
+            </div>
 
-            <h2 class="form-title">Welcome Back</h2>
+            <h2 class="form-title">Welcome back</h2>
             <p class="form-subtitle">Sign in to your account</p>
 
             @if($errors->any())
                 <div class="alert alert-danger py-2 mb-4 d-flex align-items-center"
-                    style="font-size:0.85rem; border-radius:12px; border:none; background:#fee2e2; color:#b91c1c; font-weight: 500;">
+                    style="font-size:13px; border-radius:8px; border:none; background:#fee2e2; color:#b91c1c; font-weight: 500;">
                     <i class="bi bi-exclamation-circle-fill me-2 fs-5"></i>
                     <div>{{ $errors->first() }}</div>
                 </div>
@@ -243,7 +310,7 @@
                         autocomplete="username">
                     <label for="emailInput">Email Address</label>
                     @error('email')
-                        <div class="invalid-feedback mt-1 ps-1">{{ $message }}</div>
+                        <div class="invalid-feedback mt-1 ps-1" style="font-size: 12px;">{{ $message }}</div>
                     @enderror
                 </div>
 
@@ -252,26 +319,27 @@
                         id="passwordInput" placeholder="Password" required autocomplete="current-password">
                     <label for="passwordInput">Password</label>
                     @error('password')
-                        <div class="invalid-feedback mt-1 ps-1">{{ $message }}</div>
+                        <div class="invalid-feedback mt-1 ps-1" style="font-size: 12px;">{{ $message }}</div>
                     @enderror
                 </div>
 
                 <div class="d-flex align-items-center justify-content-between mb-4 px-1">
-                    <div class="form-check">
+                    <div class="form-check m-0">
                         <input class="form-check-input" type="checkbox" name="remember" id="remember">
                         <label class="form-check-label" for="remember">
                             Remember me
                         </label>
                     </div>
+                    <a href="#" class="forgot-link" onclick="alert('Password reset functionality is coming soon.'); return false;" title="Coming soon">Forgot password?</a>
                 </div>
 
                 <button type="submit" class="btn btn-login">
-                    Sign In
+                    Sign in
                 </button>
             </form>
 
-            <div class="mt-4 text-center" style="font-size: 0.75rem; color: #94a3b8; font-weight: 500;">
-                Kibalabag PTA Fee Management &copy; {{ date('Y') }}
+            <div class="mt-4 text-center" style="font-size: 12px; color: var(--text-muted);">
+                Kibalabag PTA fee management &copy; 2026
             </div>
         </div>
     </div>
