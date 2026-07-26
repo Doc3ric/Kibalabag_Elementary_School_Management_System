@@ -97,7 +97,7 @@
 @endif
 
 <div class="footer">
-    {{ $schoolName }} &bull; PTA Fee Management System &bull; Printed {{ $generatedAt }}
+    {{ $schoolName }} &bull; ISMS &bull; Printed {{ $generatedAt }}
 </div>
 </body>
 </html>

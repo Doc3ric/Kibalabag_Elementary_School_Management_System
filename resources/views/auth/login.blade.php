@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Login') — Kibalabag PTA Fee Management</title>
+    <title>@yield('title', 'Login') — Kibalabag ISMS</title>
     <!-- Google Fonts: Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -264,9 +264,9 @@
         <!-- Left Side: Branding -->
         <div class="brand-section">
             <div class="brand-title">Kibalabag Integrated School</div>
-            <div class="brand-subtitle">PTA Fee Management System</div>
+            <div class="brand-subtitle">Integrated School Management System (ISMS)</div>
             <div class="brand-desc">
-                Streamlining PTA fee collection and reporting for a stronger school community.
+                Streamlining school administration and finance for a stronger community.
             </div>
             
             <div class="brand-accent-pills">
@@ -332,7 +332,7 @@
             </form>
 
             <div class="mt-4 text-center" style="font-size: 12px; color: var(--text-muted);">
-                Kibalabag PTA fee management &copy; 2026
+                Kibalabag ISMS &copy; 2026
             </div>
         </div>
     </div>

@@ -85,7 +85,7 @@
 </table>
 
 <div class="footer">
-    {{ $schoolName }} · Printed by PTA Fee Management · {{ now()->format('F d, Y g:i A') }}
+    {{ $schoolName }} · Printed by ISMS · {{ now()->format('F d, Y g:i A') }}
 </div>
 </body>
 </html>

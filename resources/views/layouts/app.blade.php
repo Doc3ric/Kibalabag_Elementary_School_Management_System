@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') — Kibalabag PTA Fee Management</title>
+    <title>@yield('title', 'Dashboard') — Kibalabag ISMS</title>
 
     <!-- Google Fonts: Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -544,7 +544,7 @@
         <a href="{{ route('dashboard') }}" class="sidebar-brand">
             <div class="sidebar-brand-icon"><img src="{{ asset('images/logo.png') }}" alt="Logo"></div>
             <div class="sidebar-brand-text">
-                <div class="title">PTA Fee Management</div>
+                <div class="title">Integrated School Management System</div>
                 <div class="sub">{{ config('app.school_name', 'PTA Elementary School') }}</div>
             </div>
         </a>
@@ -666,7 +666,7 @@
         </div>
 
         <footer class="text-center py-3 border-top" style="font-size:.75rem;color:#94a3b8; font-weight: 500;">
-            PTA Fee Management System &copy; {{ date('Y') }} —
+            Kibalabag ISMS &copy; {{ date('Y') }} —
             {{ config('app.school_name', 'Kibalabag Elementary School') }}
         </footer>
     </div>
