@@ -190,13 +190,34 @@
     let childIndex = 0;
     const sections = @json($sections);
 
+    function syncChildrenNames() {
+        const fLastName = document.querySelector('input[name="father_last_name"]').value.trim();
+        const mLastName = document.querySelector('input[name="mother_last_name"]').value.trim();
+        const mMiddleName = document.querySelector('input[name="mother_middle_name"]').value.trim();
+
+        const targetLastName = mLastName || fLastName;
+        const targetMiddleName = mMiddleName;
+
+        const rows = document.querySelectorAll('#childrenBody tr');
+        rows.forEach((row, index) => {
+            // Find inputs inside this specific row by their name attributes dynamically or just by selecting inputs in the td
+            const lastNameInput = row.querySelector('td:nth-child(1) input');
+            const middleNameInput = row.querySelector('td:nth-child(3) input');
+
+            if (lastNameInput) lastNameInput.value = targetLastName;
+            if (middleNameInput) middleNameInput.value = targetMiddleName;
+        });
+    }
+
     function addChildRow() {
         document.getElementById('noChildrenMsg').style.display = 'none';
         
-        // Default child last name to parent's last name
-        const fName = document.querySelector('input[name="father_last_name"]').value;
-        const mName = document.querySelector('input[name="mother_last_name"]').value;
-        const parentLastName = fName || mName || '';
+        const fLastName = document.querySelector('input[name="father_last_name"]').value.trim();
+        const mLastName = document.querySelector('input[name="mother_last_name"]').value.trim();
+        const mMiddleName = document.querySelector('input[name="mother_middle_name"]').value.trim();
+
+        const parentLastName = mLastName || fLastName;
+        const parentMiddleName = mMiddleName;
 
         let options = '<option value="">Select Section...</option>';
         sections.forEach(s => {
@@ -208,7 +229,7 @@
         tr.innerHTML = `
             <td><input type="text" name="children[${childIndex}][last_name]" class="form-control form-control-sm" value="${parentLastName}" required></td>
             <td><input type="text" name="children[${childIndex}][first_name]" class="form-control form-control-sm" required></td>
-            <td><input type="text" name="children[${childIndex}][middle_name]" class="form-control form-control-sm"></td>
+            <td><input type="text" name="children[${childIndex}][middle_name]" class="form-control form-control-sm" value="${parentMiddleName}"></td>
             <td>
                 <select name="children[${childIndex}][grade_level]" class="form-select form-select-sm grade-select" required onchange="filterSections(this)">
                     <option value="">Grade...</option>
@@ -265,8 +286,12 @@
         checkboxes.forEach(cb => cb.checked = anyUnchecked);
     }
 
-    // Add one row by default
+    // Add event listeners
     document.addEventListener('DOMContentLoaded', () => {
+        document.querySelector('input[name="father_last_name"]').addEventListener('input', syncChildrenNames);
+        document.querySelector('input[name="mother_last_name"]').addEventListener('input', syncChildrenNames);
+        document.querySelector('input[name="mother_middle_name"]').addEventListener('input', syncChildrenNames);
+
         addChildRow();
         toggleBrigada();
     });
