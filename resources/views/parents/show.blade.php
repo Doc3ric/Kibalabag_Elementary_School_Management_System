@@ -67,24 +67,24 @@
 
         <!-- Additional Information -->
         <div class="card mb-4">
-            <div class="card-header bg-success text-white fw-bold">
+            <div class="card-header fw-bold">
                 <i class="bi bi-card-checklist me-1"></i> Additional Information
             </div>
             <div class="card-body">
                 <ul class="list-group list-group-flush small">
                     <li class="list-group-item px-0 d-flex justify-content-between">
                         <span class="text-muted">4Ps Beneficiary:</span>
-                        <span class="fw-500">{!! $parent->is_4ps ? '<span class="badge bg-success">Yes</span>' : '<span class="badge bg-secondary">No</span>' !!}</span>
+                        <span class="fw-500">{!! $parent->is_4ps ? '<span class="status-badge status-badge-neutral">Yes</span>' : '<span class="status-badge status-badge-neutral">No</span>' !!}</span>
                     </li>
                     <li class="list-group-item px-0 d-flex justify-content-between">
                         <span class="text-muted">Paid Homeroom:</span>
-                        <span class="fw-500">{!! $parent->paid_homeroom ? '<span class="badge bg-success">Yes</span>' : '<span class="badge bg-secondary">No</span>' !!}</span>
+                        <span class="fw-500">{!! $parent->paid_homeroom ? '<span class="status-badge status-badge-success">Yes</span>' : '<span class="status-badge status-badge-danger">No</span>' !!}</span>
                     </li>
                     <li class="list-group-item px-0 flex-column align-items-start">
                         <div class="d-flex justify-content-between mb-2">
                             <span class="text-muted">Brigada Status:</span>
                             @if(!$parent->is_4ps)
-                                <span class="fw-500">{!! $parent->brigada_completed ? '<span class="badge bg-success">Completed</span>' : '<span class="badge bg-warning text-dark">Pending</span>' !!}</span>
+                                <span class="fw-500">{!! $parent->brigada_completed ? '<span class="status-badge status-badge-success">Completed</span>' : '<span class="status-badge status-badge-danger">Pending</span>' !!}</span>
                             @else
                                 <span class="fw-500 text-muted small">(Monthly)</span>
                             @endif
@@ -97,9 +97,9 @@
                                 @endphp
                                 @foreach($months as $m)
                                     @if(in_array($m, $completed))
-                                        <span class="badge bg-success bg-opacity-75"><i class="bi bi-check2"></i> {{ substr($m, 0, 3) }}</span>
+                                        <span class="status-badge status-badge-success"><i class="bi bi-check2"></i> {{ substr($m, 0, 3) }}</span>
                                     @else
-                                        <span class="badge bg-light text-muted border border-secondary border-opacity-25">{{ substr($m, 0, 3) }}</span>
+                                        <span class="status-badge status-badge-neutral" style="opacity: 0.6">{{ substr($m, 0, 3) }}</span>
                                     @endif
                                 @endforeach
                             </div>
@@ -111,12 +111,15 @@
 
         <!-- Enrolled Children -->
         <div class="card mb-4">
-            <div class="card-header bg-info text-dark fw-bold">
+            <div class="card-header fw-bold">
                 <i class="bi bi-people-fill me-1"></i> Enrolled Children ({{ $parent->children->count() }})
             </div>
             <div class="card-body p-0">
                 @if($parent->children->isEmpty())
-                    <div class="p-4 text-center text-muted">No children enrolled under this parent.</div>
+                    <div class="empty-state">
+                        <i class="bi bi-people"></i>
+                        <div>No children enrolled under this parent.</div>
+                    </div>
                 @else
                     <ul class="list-group list-group-flush">
                         @foreach($parent->children as $child)
@@ -149,20 +152,20 @@
         <div class="row g-3 mb-4">
             <!-- SPTA Membership Status -->
             <div class="col-md-6">
-                <div class="card h-100 border-{{ $badgeColor }} border-2">
+                <div class="card h-100 border-0" style="background: var(--status-{{ $badgeColor }}-bg);">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="text-muted small fw-bold text-uppercase">SPTA Membership (Mandatory)</span>
-                            <span class="badge bg-{{ $badgeColor }}">{{ $status }}</span>
+                            <span class="small fw-bold text-uppercase" style="color: var(--status-{{ $badgeColor }}-text); opacity: 0.8">SPTA Membership (Mandatory)</span>
+                            <span class="status-badge status-badge-{{ $badgeColor }}">{{ $status }}</span>
                         </div>
                         <div class="row mt-3">
                             <div class="col-6">
-                                <div class="text-muted small">Fee Amount</div>
-                                <div class="fs-5 fw-bold">{{ $peso($fee->amount) }}</div>
+                                <div class="small" style="color: var(--status-{{ $badgeColor }}-text); opacity: 0.8">Fee Amount</div>
+                                <div class="fs-5 fw-bold" style="color: var(--status-{{ $badgeColor }}-text);">{{ $peso($fee->amount) }}</div>
                             </div>
                             <div class="col-6 text-end">
-                                <div class="text-muted small">SPTA Balance</div>
-                                <div class="fs-5 fw-bold text-{{ $balance > 0 ? 'danger' : 'success' }}">{{ $peso($balance) }}</div>
+                                <div class="small" style="color: var(--status-{{ $badgeColor }}-text); opacity: 0.8">SPTA Balance</div>
+                                <div class="fs-5 fw-bold" style="color: var(--status-{{ $badgeColor }}-text);">{{ $peso($balance) }}</div>
                             </div>
                         </div>
                         @if($balance > 0)
@@ -178,20 +181,20 @@
 
             <!-- Voluntary Learner Fee Status -->
             <div class="col-md-6">
-                <div class="card h-100 border-info border-2">
+                <div class="card h-100 border-0" style="background: var(--status-neutral-bg);">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="text-muted small fw-bold text-uppercase">Learner Fee (Voluntary)</span>
-                            <span class="badge bg-info text-dark"><i class="bi bi-heart-fill text-danger me-1"></i>Donation</span>
+                            <span class="small fw-bold text-uppercase" style="color: var(--status-neutral-text); opacity: 0.8">Learner Fee (Voluntary)</span>
+                            <span class="status-badge status-badge-neutral"><i class="bi bi-heart-fill text-danger me-1"></i>Donation</span>
                         </div>
                         <div class="row mt-3">
                             <div class="col-6">
-                                <div class="text-muted small">Suggested (₱100/child)</div>
-                                <div class="fs-5 fw-bold">{{ $peso($parent->suggestedLearnerFee()) }}</div>
+                                <div class="small" style="color: var(--status-neutral-text); opacity: 0.8">Suggested (₱100/child)</div>
+                                <div class="fs-5 fw-bold" style="color: var(--status-neutral-text);">{{ $peso($parent->suggestedLearnerFee()) }}</div>
                             </div>
                             <div class="col-6 text-end">
-                                <div class="text-muted small">Total Donated</div>
-                                <div class="fs-5 fw-bold text-success">{{ $peso($learnerPaid) }}</div>
+                                <div class="small" style="color: var(--status-neutral-text); opacity: 0.8">Total Donated</div>
+                                <div class="fs-5 fw-bold" style="color: var(--status-success);">{{ $peso($learnerPaid) }}</div>
                             </div>
                         </div>
                     </div>
@@ -233,9 +236,9 @@
                             <tr class="{{ $payment->isVoided() ? 'table-secondary text-muted text-decoration-line-through' : '' }}">
                                 <td>{{ $payment->date_paid->format('M d, Y') }}</td>
                                 <td>{{ $payment->or_number }}</td>
-                                <td class="fw-500 text-primary">{{ $peso($payment->amount_paid) }}</td>
-                                <td class="fw-500 text-info">{{ $peso($payment->learner_fee) }}</td>
-                                <td class="fw-bold text-dark">{{ $peso($payment->total_amount) }}</td>
+                                <td class="fw-500">{{ $peso($payment->amount_paid) }}</td>
+                                <td class="fw-500">{{ $peso($payment->learner_fee) }}</td>
+                                <td class="fw-bold text-success">{{ $peso($payment->total_amount) }}</td>
                                 <td>{{ $payment->received_by }}</td>
                                 <td>
                                     <a href="{{ route('payments.show', $payment) }}" class="btn btn-sm btn-outline-primary" title="View Details">
@@ -245,7 +248,12 @@
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="7" class="text-center py-4 text-muted">No payments recorded.</td>
+                                <td colspan="7">
+                                    <div class="empty-state">
+                                        <i class="bi bi-inbox fs-2"></i>
+                                        <div>No payments recorded.</div>
+                                    </div>
+                                </td>
                             </tr>
                             @endforelse
                         </tbody>

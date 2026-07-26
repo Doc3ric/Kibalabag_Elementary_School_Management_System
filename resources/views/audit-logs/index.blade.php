@@ -36,13 +36,17 @@
 </div>
 
 <div class="card">
-    <div class="card-header">
-        <i class="bi bi-journal-text me-2 text-primary"></i>Activity Log
-        <span class="badge bg-secondary ms-1">{{ $logs->total() }}</span>
+    <div class="card-header bg-white py-3">
+        <span class="fw-bold"><i class="bi bi-journal-text me-2" style="color: var(--primary);"></i>Activity Log
+            <span class="status-badge status-badge-neutral ms-1">{{ $logs->total() }}</span>
+        </span>
     </div>
     <div class="card-body p-0">
         @if($logs->isEmpty())
-            <div class="text-center py-5 text-muted">No log entries found.</div>
+            <div class="empty-state">
+                <i class="bi bi-journal-x fs-2"></i>
+                <div>No log entries found.</div>
+            </div>
         @else
         <div class="table-responsive">
             <table class="table table-hover mb-0">
@@ -54,11 +58,11 @@
                 @php
                     $actionColor = match($log->action) {
                         'created'          => 'success',
-                        'updated'          => 'primary',
+                        'updated'          => 'neutral',
                         'deleted'          => 'danger',
                         'restored'         => 'warning',
-                        'payment_recorded' => 'info',
-                        default            => 'secondary',
+                        'payment_recorded' => 'success',
+                        default            => 'neutral',
                     };
                 @endphp
                 <tr>
@@ -66,7 +70,7 @@
                         {{ $log->created_at->format('M d, Y g:i A') }}
                     </td>
                     <td>
-                        <span class="badge bg-{{ $actionColor }}" style="font-size:.7rem;">
+                        <span class="status-badge status-badge-{{ $actionColor }}">
                             {{ ucfirst(str_replace('_',' ',$log->action)) }}
                         </span>
                     </td>

@@ -29,8 +29,8 @@
             
             @if($selectedYear)
             <div class="col-auto">
-                <a href="{{ route('reports.export.monthly', request()->all()) }}" class="btn btn-outline-success">
-                    <i class="bi bi-file-earmark-excel me-1"></i>Excel
+                <a href="{{ route('reports.export.monthly', request()->all()) }}" class="btn btn-outline-primary">
+                    <i class="bi bi-file-earmark-excel me-1"></i>Export Excel
                 </a>
             </div>
             <div class="col-auto">

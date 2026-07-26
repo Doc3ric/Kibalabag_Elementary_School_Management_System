@@ -40,7 +40,7 @@
                     </td>
                     <td>{{ $section->adviser_name }}</td>
                     <td>
-                        <span class="badge bg-light text-dark border">{{ $section->students_count }} students</span>
+                        <span class="status-badge status-badge-neutral">{{ $section->students_count }} students</span>
                     </td>
                     <td class="text-end">
                         <a href="{{ route('sections.edit', $section) }}" class="btn btn-sm btn-outline-primary">
@@ -63,8 +63,11 @@
 
 @if($sections->isEmpty())
     <div class="card">
-        <div class="card-body text-center py-5 text-muted">
-            <i class="bi bi-building display-5 d-block mb-2"></i>No sections yet. Click "Add Section" to get started.
+        <div class="card-body">
+            <div class="empty-state">
+                <i class="bi bi-building fs-2"></i>
+                <div>No sections yet. Click "Add Section" to get started.</div>
+            </div>
         </div>
     </div>
 @endif

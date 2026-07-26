@@ -40,18 +40,18 @@
                     <td>{{ number_format($year->students_count) }}</td>
                     <td>
                         @if($year->is_active)
-                            <span class="badge badge-paid">Active</span>
+                            <span class="status-badge status-badge-success">Active</span>
                         @elseif($year->is_archived)
-                            <span class="badge bg-secondary">Archived</span>
+                            <span class="status-badge status-badge-neutral">Archived</span>
                         @else
-                            <span class="badge bg-light text-dark border">Inactive</span>
+                            <span class="status-badge status-badge-neutral">Inactive</span>
                         @endif
                     </td>
                     <td class="text-end">
                         @if(!$year->is_active && !$year->is_archived)
                         <form action="{{ route('school-years.activate', $year) }}" method="POST" class="d-inline">
                             @csrf
-                            <button class="btn btn-sm btn-outline-success" title="Set as Active">
+                            <button class="btn btn-sm btn-outline-secondary" title="Set as Active">
                                 <i class="bi bi-check2-circle me-1"></i>Activate
                             </button>
                         </form>
@@ -69,7 +69,7 @@
                         <form action="{{ route('school-years.unarchive', $year) }}" method="POST" class="d-inline"
                               onsubmit="return confirm('Unarchive {{ $year->name }}? This will unlock its data and allow activation.')">
                             @csrf
-                            <button class="btn btn-sm btn-outline-success" title="Unarchive">
+                            <button class="btn btn-sm btn-outline-secondary" title="Unarchive">
                                 <i class="bi bi-unlock me-1"></i>Unarchive
                             </button>
                         </form>

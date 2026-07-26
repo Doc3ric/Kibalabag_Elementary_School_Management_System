@@ -25,12 +25,12 @@
             @endif
 
             <div class="card mb-4">
-                <div class="card-header bg-primary text-white py-3 rounded-top" style="border-radius: 16px 16px 0 0 !important;">
-                    <i class="bi bi-person-badge me-2"></i>Parent / Guardian Information (Fill out Father, Mother, or Both)
+                <div class="card-header bg-white py-3 rounded-top">
+                    <span class="fw-bold"><i class="bi bi-person-badge me-2" style="color: var(--primary);"></i>Parent / Guardian Information (Fill out Father, Mother, or Both)</span>
                 </div>
                 <div class="card-body">
                     
-                    <h6 class="fw-bold text-primary border-bottom pb-2 mb-3">Father's Information</h6>
+                    <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Father's Information</h6>
                     <div class="row g-3 mb-4">
                         <div class="col-md-4">
                             <label class="form-label">Father Last Name</label>
@@ -46,7 +46,7 @@
                         </div>
                     </div>
 
-                    <h6 class="fw-bold text-primary border-bottom pb-2 mb-3">Mother's Information</h6>
+                    <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Mother's Information</h6>
                     <div class="row g-3 mb-4">
                         <div class="col-md-4">
                             <label class="form-label">Mother Last Name</label>
@@ -62,7 +62,7 @@
                         </div>
                     </div>
 
-                    <h6 class="fw-bold text-primary border-bottom pb-2 mb-3">Contact Details</h6>
+                    <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Contact Details</h6>
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label class="form-label">Contact Number</label>
@@ -88,8 +88,8 @@
 
             <!-- Additional Information -->
             <div class="card mb-4">
-                <div class="card-header bg-success text-white py-3 rounded-top" style="border-radius: 16px 16px 0 0 !important;">
-                    <i class="bi bi-card-checklist me-2"></i>Additional Information (4Ps, Homeroom, Brigada)
+                <div class="card-header bg-white py-3 rounded-top">
+                    <span class="fw-bold"><i class="bi bi-card-checklist me-2" style="color: var(--primary);"></i>Additional Information (4Ps, Homeroom, Brigada)</span>
                 </div>
                 <div class="card-body">
                     <div class="row g-3">

@@ -33,14 +33,14 @@
 </div>
 
 <div class="card shadow-sm border-0">
-    <div class="card-header bg-primary bg-gradient text-white py-3" style="border-radius: 12px 12px 0 0 !important;">
-        <i class="bi bi-person-lines-fill me-2"></i>Student List
+    <div class="card-header bg-white py-3">
+        <span class="fw-bold"><i class="bi bi-person-lines-fill me-2" style="color: var(--primary);"></i>Student List</span>
     </div>
     <div class="card-body p-0">
         @if($section->students->isEmpty())
-            <div class="text-center py-5 text-muted">
-                <i class="bi bi-person-x display-5 d-block mb-2"></i>
-                No students enrolled in this section.
+            <div class="empty-state">
+                <i class="bi bi-person-x fs-2"></i>
+                <div>No students enrolled in this section.</div>
             </div>
         @else
         <div class="table-responsive">
@@ -66,11 +66,11 @@
                                     {{ $student->parent->full_name }}
                                 </a>
                             @else
-                                <span class="badge bg-secondary">No Parent Recorded</span>
+                                <span class="status-badge status-badge-neutral">No Parent Recorded</span>
                             @endif
                         </td>
                         <td>
-                            <span class="badge border border-secondary text-secondary">
+                            <span class="status-badge status-badge-neutral">
                                 SY {{ $student->schoolYear->name ?? '—' }}
                             </span>
                         </td>

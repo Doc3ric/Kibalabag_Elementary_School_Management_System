@@ -25,8 +25,8 @@
             </div>
             @if($selectedYear && $fee)
             <div class="col-auto">
-                <a href="{{ route('reports.export.unpaid', request()->all()) }}" class="btn btn-outline-success">
-                    <i class="bi bi-file-earmark-excel me-1"></i>Excel
+                <a href="{{ route('reports.export.unpaid', request()->all()) }}" class="btn btn-outline-primary">
+                    <i class="bi bi-file-earmark-excel me-1"></i>Export Excel
                 </a>
             </div>
             <div class="col-auto">
@@ -90,7 +90,7 @@
                         <span class="badge badge-{{ strtolower($status) }}">{{ $status }}</span>
                     </td>
                     <td>
-                        <a href="{{ route('payments.create', ['parent_id'=>$p->id]) }}" class="btn btn-sm btn-outline-success" title="Record Payment">
+                        <a href="{{ route('payments.create', ['parent_id'=>$p->id]) }}" class="btn btn-sm btn-outline-primary" title="Record Payment">
                             <i class="bi bi-cash"></i> Pay
                         </a>
                         <a href="{{ route('print.unpaid-notice', $p) }}" class="btn btn-sm btn-outline-secondary" target="_blank" title="Print Notice">

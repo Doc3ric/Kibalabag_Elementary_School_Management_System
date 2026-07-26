@@ -34,7 +34,7 @@
                 <i class="bi bi-file-earmark-pdf me-1"></i>Export PDF
             </a>
             <a href="{{ route('reports.export.payments', ['school_year_id'=>$selectedYear->id]) }}"
-               class="btn btn-sm btn-outline-success">
+               class="btn btn-sm btn-outline-primary">
                 <i class="bi bi-file-earmark-excel me-1"></i>Export Excel
             </a>
         </div>
@@ -62,7 +62,13 @@
                     <td class="text-success fw-600">{{ $peso($row['collected']) }}</td>
                     <td class="{{ $row['pending']>0?'text-danger':'text-success' }}">{{ $peso($row['pending']) }}</td>
                     <td>
-                        <span class="badge {{ $row['pct']>=100?'badge-paid':($row['pct']>0?'badge-partial':'badge-unpaid') }}">
+                        @php
+                            $sBadge = 'neutral';
+                            if ($row['pct'] >= 100) $sBadge = 'success';
+                            elseif ($row['pct'] > 0) $sBadge = 'warning';
+                            else $sBadge = 'danger';
+                        @endphp
+                        <span class="status-badge status-badge-{{ $sBadge }}">
                             {{ $row['pct'] }}%
                         </span>
                     </td>
@@ -140,7 +146,7 @@
             <div class="fw-600">Export Unpaid List</div>
             <div class="text-muted" style="font-size:.82rem;">Download to Excel</div>
             <a href="{{ route('reports.export.unpaid', ['school_year_id'=>$selectedYear->id]) }}"
-               class="btn btn-success btn-sm mt-3">Export Excel</a>
+               class="btn btn-outline-primary btn-sm mt-3">Export Excel</a>
         </div>
     </div>
     <div class="col-md-3">
@@ -197,7 +203,7 @@
             <div class="fw-600">Brigada Summary</div>
             <div class="text-muted" style="font-size:.82rem;">Completion status of all parents</div>
             <a href="{{ route('reports.brigada', ['school_year_id'=>$selectedYear->id]) }}"
-               class="btn btn-success btn-sm mt-3">View Report</a>
+               class="btn btn-outline-primary btn-sm mt-3">View Report</a>
         </div>
     </div>
     <div class="col-md-4">

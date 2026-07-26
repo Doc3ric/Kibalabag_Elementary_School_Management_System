@@ -64,18 +64,19 @@
 </div>
 
 <div class="card">
-    <div class="card-header d-flex justify-content-between align-items-center">
-        <span><i class="bi bi-receipt me-2 text-primary"></i>Payments
-            <span class="badge bg-secondary ms-1">{{ $payments->total() }}</span>
+    <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+        <span class="fw-bold text-dark"><i class="bi bi-receipt me-2" style="color: var(--primary);"></i>Payments
+            <span class="status-badge status-badge-neutral ms-1">{{ $payments->total() }}</span>
         </span>
-        <a href="{{ route('reports.export.payments', request()->all()) }}" class="btn btn-sm btn-outline-success">
+        <a href="{{ route('reports.export.payments', request()->all()) }}" class="btn btn-sm btn-outline-primary">
             <i class="bi bi-file-earmark-excel me-1"></i>Export Excel
         </a>
     </div>
     <div class="card-body p-0">
         @if($payments->isEmpty())
-            <div class="text-center py-5 text-muted">
-                <i class="bi bi-inbox display-5 d-block mb-2"></i>No payment records found.
+            <div class="empty-state">
+                <i class="bi bi-inbox fs-2"></i>
+                <div>No payment records found.</div>
             </div>
         @else
         <div class="table-responsive">
@@ -104,18 +105,23 @@
                                     {{ $p->guardian->full_name }}
                                 </a>
                             @else
-                                <span class="text-danger small fst-italic">Deleted Parent</span>
+                                <span class="status-badge status-badge-danger">Deleted Parent</span>
                             @endif
                         </td>
-                        <td class="{{ $p->isVoided() ? '' : 'text-primary' }}">{{ $peso($p->amount_paid) }}</td>
-                        <td class="{{ $p->isVoided() ? '' : 'text-info' }}">{{ $peso($p->learner_fee) }}</td>
-                        <td class="fw-bold {{ $p->isVoided() ? '' : 'text-success' }}">{{ $peso($p->total_amount) }}</td>
+                        <td class="{{ $p->isVoided() ? '' : 'text-dark fw-500' }}">{{ $peso($p->amount_paid) }}</td>
+                        <td class="{{ $p->isVoided() ? '' : 'text-dark fw-500' }}">{{ $peso($p->learner_fee) }}</td>
+                        <td class="fw-bold {{ $p->isVoided() ? '' : 'text-dark' }}">{{ $peso($p->total_amount) }}</td>
                         <td>
-                            @if($p->isVoided())
-                                <span class="badge bg-secondary">Voided</span>
-                            @else
-                                <span class="badge badge-{{ strtolower($p->payment_status) }}">{{ $p->payment_status }}</span>
-                            @endif
+                            @php
+                                $sBadge = 'neutral';
+                                if ($p->isVoided()) $sBadge = 'danger';
+                                elseif ($p->payment_status === 'Paid') $sBadge = 'success';
+                                elseif ($p->payment_status === 'Partial') $sBadge = 'warning';
+                                elseif ($p->payment_status === 'Unpaid') $sBadge = 'danger';
+                            @endphp
+                            <span class="status-badge status-badge-{{ $sBadge }}">
+                                {{ $p->isVoided() ? 'Voided' : $p->payment_status }}
+                            </span>
                         </td>
                         <td style="font-size:.75rem;">{{ $p->received_by }}</td>
                         <td>

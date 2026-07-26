@@ -24,66 +24,34 @@
         </div>
     @endif
 
+    <!-- 1. Financial Stats (Top Priority) -->
     <div class="row g-3 mb-4">
-        <!-- Stats -->
-        <div class="col-md-3">
-            <a href="{{ route('parents.index') }}" class="text-decoration-none text-dark d-block h-100">
-            <div class="card stat-card h-100" style="border-left: 4px solid var(--primary);">
+        <div class="col-md-6">
+            <a href="{{ route('payments.index') }}" class="text-decoration-none d-block h-100">
+            <div class="card stat-card h-100" style="background: var(--status-success-bg); border-color: rgba(59, 109, 17, 0.2);">
                 <div class="card-body d-flex align-items-center">
-                    <div class="stat-icon bg-primary bg-opacity-10 text-primary me-3">
-                        <i class="bi bi-people-fill"></i>
-                    </div>
-                    <div>
-                        <div class="stat-value">{{ number_format($totalParents) }}</div>
-                        <div class="stat-label">Total Parents</div>
-                    </div>
-                </div>
-            </div>
-            </a>
-        </div>
-        
-        <div class="col-md-3">
-            <a href="{{ route('sections.index') }}" class="text-decoration-none text-dark d-block h-100">
-            <div class="card stat-card h-100" style="border-left: 4px solid var(--secondary);">
-                <div class="card-body d-flex align-items-center">
-                    <div class="stat-icon text-white me-3" style="background: var(--secondary);">
-                        <i class="bi bi-backpack-fill"></i>
-                    </div>
-                    <div>
-                        <div class="stat-value">{{ number_format($totalLearners) }}</div>
-                        <div class="stat-label">Total Learners</div>
-                    </div>
-                </div>
-            </div>
-            </a>
-        </div>
-
-        <div class="col-md-3">
-            <a href="{{ route('payments.index') }}" class="text-decoration-none text-dark d-block h-100">
-            <div class="card stat-card h-100" style="border-left: 4px solid #10b981;">
-                <div class="card-body d-flex align-items-center">
-                    <div class="stat-icon bg-success bg-opacity-10 text-success me-3">
+                    <div class="stat-icon me-4" style="background: var(--status-success); color: #fff; width: 64px; height: 64px; font-size: 1.8rem;">
                         <i class="bi bi-cash-stack"></i>
                     </div>
                     <div>
-                        <div class="stat-value">{{ $peso($totalCollected) }}</div>
-                        <div class="stat-label">Total Collected</div>
+                        <div class="stat-value" style="color: var(--status-success-text); font-size: 2rem;">{{ $peso($totalCollected) }}</div>
+                        <div class="stat-label text-uppercase mt-1" style="color: var(--status-success-text); opacity: 0.8; letter-spacing: 0.05em;">Total Collected (SPTA)</div>
                     </div>
                 </div>
             </div>
             </a>
         </div>
 
-        <div class="col-md-3">
-            <a href="{{ route('reports.unpaid', ['school_year_id' => $activeYear->id]) }}" class="text-decoration-none text-dark d-block h-100">
-            <div class="card stat-card h-100" style="border-left: 4px solid #f59e0b;">
+        <div class="col-md-6">
+            <a href="{{ route('reports.unpaid', ['school_year_id' => $activeYear->id]) }}" class="text-decoration-none d-block h-100">
+            <div class="card stat-card h-100" style="background: var(--status-warning-bg); border-color: rgba(186, 117, 23, 0.2);">
                 <div class="card-body d-flex align-items-center">
-                    <div class="stat-icon bg-warning bg-opacity-10 text-warning me-3">
+                    <div class="stat-icon me-4" style="background: var(--status-warning); color: #fff; width: 64px; height: 64px; font-size: 1.8rem;">
                         <i class="bi bi-hourglass-split"></i>
                     </div>
                     <div>
-                        <div class="stat-value text-warning">{{ $peso($totalPending) }}</div>
-                        <div class="stat-label">Expected Pending (SPTA)</div>
+                        <div class="stat-value" style="color: var(--status-warning-text); font-size: 2rem;">{{ $peso($totalPending) }}</div>
+                        <div class="stat-label text-uppercase mt-1" style="color: var(--status-warning-text); opacity: 0.8; letter-spacing: 0.05em;">Expected Pending</div>
                     </div>
                 </div>
             </div>
@@ -91,17 +59,52 @@
         </div>
     </div>
 
-    <!-- New Stats Row -->
+    <!-- 2. Neutral Stats (Population) -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <a href="{{ route('parents.index') }}" class="text-decoration-none text-dark d-block h-100">
+            <div class="card stat-card h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-icon me-3" style="background: var(--status-neutral-bg); color: var(--status-neutral-text);">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <div>
+                        <div class="stat-value" style="color: var(--status-neutral-text);">{{ number_format($totalParents) }}</div>
+                        <div class="stat-label">Total Parents</div>
+                    </div>
+                </div>
+            </div>
+            </a>
+        </div>
+        
+        <div class="col-md-6">
+            <a href="{{ route('sections.index') }}" class="text-decoration-none text-dark d-block h-100">
+            <div class="card stat-card h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-icon me-3" style="background: var(--status-neutral-bg); color: var(--status-neutral-text);">
+                        <i class="bi bi-backpack-fill"></i>
+                    </div>
+                    <div>
+                        <div class="stat-value" style="color: var(--status-neutral-text);">{{ number_format($totalLearners) }}</div>
+                        <div class="stat-label">Total Learners</div>
+                    </div>
+                </div>
+            </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- 3. Compliance Stats -->
     <div class="row g-3 mb-4">
         <div class="col-md-4">
             <a href="{{ route('reports.fourps', ['school_year_id' => $activeYear->id]) }}" class="text-decoration-none text-dark d-block h-100">
-            <div class="card stat-card h-100" style="border-left: 4px solid #8b5cf6;">
+            <div class="card stat-card h-100">
                 <div class="card-body d-flex align-items-center">
-                    <div class="stat-icon text-white me-3" style="background: #8b5cf6;">
-                        <i class="bi bi-people"></i>
+                    <div class="stat-icon me-3" style="background: var(--status-neutral-bg); color: var(--status-neutral-text);">
+                        <i class="bi bi-person-hearts"></i>
                     </div>
                     <div>
-                        <div class="stat-value">{{ number_format($total4Ps) }}</div>
+                        <div class="stat-value" style="color: var(--status-neutral-text);">{{ number_format($total4Ps) }}</div>
                         <div class="stat-label">4Ps Families</div>
                     </div>
                 </div>
@@ -110,13 +113,13 @@
         </div>
         <div class="col-md-4">
             <a href="{{ route('reports.homeroom', ['school_year_id' => $activeYear->id]) }}" class="text-decoration-none text-dark d-block h-100">
-            <div class="card stat-card h-100" style="border-left: 4px solid #14b8a6;">
+            <div class="card stat-card h-100">
                 <div class="card-body d-flex align-items-center">
-                    <div class="stat-icon text-white me-3" style="background: #14b8a6;">
+                    <div class="stat-icon me-3" style="background: var(--status-neutral-bg); color: var(--status-neutral-text);">
                         <i class="bi bi-house-check"></i>
                     </div>
                     <div>
-                        <div class="stat-value">{{ number_format($totalPaidHomeroom) }}</div>
+                        <div class="stat-value" style="color: var(--status-neutral-text);">{{ number_format($totalPaidHomeroom) }}</div>
                         <div class="stat-label">Paid Homeroom</div>
                     </div>
                 </div>
@@ -125,13 +128,13 @@
         </div>
         <div class="col-md-4">
             <a href="{{ route('reports.brigada', ['school_year_id' => $activeYear->id]) }}" class="text-decoration-none text-dark d-block h-100">
-            <div class="card stat-card h-100" style="border-left: 4px solid #3b82f6;">
+            <div class="card stat-card h-100">
                 <div class="card-body d-flex align-items-center">
-                    <div class="stat-icon bg-primary bg-opacity-10 text-primary me-3">
+                    <div class="stat-icon me-3" style="background: {{ $brigadaRate == 100 ? 'var(--status-success)' : 'var(--status-neutral-bg)' }}; color: {{ $brigadaRate == 100 ? '#fff' : 'var(--status-neutral-text)' }};">
                         <i class="bi bi-patch-check"></i>
                     </div>
                     <div>
-                        <div class="stat-value">{{ $brigadaRate }}%</div>
+                        <div class="stat-value" style="color: {{ $brigadaRate == 100 ? 'var(--status-success)' : 'var(--status-neutral-text)' }};">{{ $brigadaRate }}%</div>
                         <div class="stat-label">Brigada Completion</div>
                     </div>
                 </div>
@@ -145,16 +148,16 @@
         <div class="col-lg-8">
             <div class="card h-100">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <div>
-                        <i class="bi bi-clock-history text-primary me-1"></i> Recent Payments
+                    <div class="fw-bold text-dark">
+                        Recent Payments
                     </div>
-                    <a href="{{ route('payments.index') }}" class="btn btn-sm btn-light border" style="font-size:.7rem;">View All</a>
+                    <a href="{{ route('payments.index') }}" class="btn btn-sm btn-outline-secondary" style="font-size:.7rem;">View All</a>
                 </div>
                 <div class="card-body p-0">
                     @if($recentPayments->isEmpty())
-                        <div class="text-center py-5 text-muted">
-                            <i class="bi bi-inbox fs-2 d-block mb-2"></i>
-                            No payments recorded yet.
+                        <div class="empty-state">
+                            <i class="bi bi-inbox fs-2"></i>
+                            <div>No payments recorded yet.</div>
                         </div>
                     @else
                         <div class="table-responsive">
@@ -164,13 +167,13 @@
                                         <th>Date</th>
                                         <th>OR #</th>
                                         <th>Parent Name</th>
-                                        <th>Amount Paid</th>
+                                        <th class="text-end">Status</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach($recentPayments as $p)
                                     <tr>
-                                        <td style="font-size:.8rem;color:#64748b;">{{ $p->date_paid->format('M d, Y') }}</td>
+                                        <td class="text-muted">{{ $p->date_paid->format('M d, Y') }}</td>
                                         <td class="fw-500">{{ $p->or_number }}</td>
                                         <td>
                                             @if($p->guardian)
@@ -178,10 +181,21 @@
                                                     {{ $p->guardian->full_name }}
                                                 </a>
                                             @else
-                                                <span class="text-danger small">Deleted Parent</span>
+                                                <span class="status-badge status-badge-danger">Deleted Parent</span>
                                             @endif
                                         </td>
-                                        <td class="fw-bold text-success">{{ $peso($p->total_amount) }}</td>
+                                        <td class="text-end">
+                                            @php
+                                                $sBadge = 'neutral';
+                                                if ($p->isVoided()) $sBadge = 'danger';
+                                                elseif ($p->payment_status === 'Paid') $sBadge = 'success';
+                                                elseif ($p->payment_status === 'Partial') $sBadge = 'warning';
+                                                elseif ($p->payment_status === 'Unpaid') $sBadge = 'danger';
+                                            @endphp
+                                            <span class="status-badge status-badge-{{ $sBadge }}">
+                                                {{ $p->isVoided() ? 'Voided' : $p->payment_status }}
+                                            </span>
+                                        </td>
                                     </tr>
                                     @endforeach
                                 </tbody>
@@ -195,12 +209,14 @@
         <!-- Right col: Learner Count per Grade (Bar) -->
         <div class="col-lg-4">
             <div class="card h-100">
-                <div class="card-header">
-                    <i class="bi bi-bar-chart-fill text-secondary me-1"></i> Learners per Grade
+                <div class="card-header fw-bold text-dark">
+                    Learners per Grade
                 </div>
                 <div class="card-body">
                     @if(empty($gradeStats))
-                        <div class="text-center py-5 text-muted">No learners enrolled yet.</div>
+                        <div class="empty-state">
+                            <div>No learners enrolled yet.</div>
+                        </div>
                     @else
                         @php 
                             $maxCount = collect($gradeStats)->max('students') ?: 1; 
@@ -210,11 +226,11 @@
                             @php $w = round(($stat['students'] / $maxCount) * 100); @endphp
                             <div>
                                 <div class="d-flex justify-content-between mb-1" style="font-size:.75rem;">
-                                    <span class="fw-600 text-secondary">{{ $stat['grade'] }}</span>
+                                    <span class="fw-600 text-dark">{{ $stat['grade'] }}</span>
                                     <span class="text-muted">{{ $stat['students'] }} learner(s)</span>
                                 </div>
-                                <div class="progress" style="height: 8px;">
-                                    <div class="progress-bar" style="background: var(--secondary); width: {{ $w }}%;"></div>
+                                <div class="progress" style="height: 8px; background-color: var(--status-neutral-bg);">
+                                    <div class="progress-bar" style="background: var(--primary); width: {{ $w }}%;"></div>
                                 </div>
                             </div>
                             @endforeach

@@ -25,12 +25,12 @@
             @endif
 
             <div class="card mb-4">
-                <div class="card-header bg-primary text-white py-3 rounded-top" style="border-radius: 16px 16px 0 0 !important;">
-                    <i class="bi bi-person-badge me-2"></i>Parent / Guardian Information (Fill out Father, Mother, or Both)
+                <div class="card-header bg-white py-3 rounded-top">
+                    <span class="fw-bold"><i class="bi bi-person-badge me-2" style="color: var(--primary);"></i>Parent / Guardian Information (Fill out Father, Mother, or Both)</span>
                 </div>
                 <div class="card-body">
                     
-                    <h6 class="fw-bold text-primary border-bottom pb-2 mb-3">Father's Information</h6>
+                    <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Father's Information</h6>
                     <div class="row g-3 mb-4">
                         <div class="col-md-4">
                             <label class="form-label">Father Last Name</label>
@@ -46,7 +46,7 @@
                         </div>
                     </div>
 
-                    <h6 class="fw-bold text-primary border-bottom pb-2 mb-3">Mother's Information</h6>
+                    <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Mother's Information</h6>
                     <div class="row g-3 mb-4">
                         <div class="col-md-4">
                             <label class="form-label">Mother Last Name</label>
@@ -62,7 +62,7 @@
                         </div>
                     </div>
 
-                    <h6 class="fw-bold text-primary border-bottom pb-2 mb-3">Contact Details</h6>
+                    <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Contact Details</h6>
                     <div class="row g-3">
                         <div class="col-md-4">
                             <label class="form-label">Contact Number</label>
@@ -88,8 +88,8 @@
 
             <!-- Additional Information -->
             <div class="card mb-4">
-                <div class="card-header bg-success text-white py-3 rounded-top" style="border-radius: 16px 16px 0 0 !important;">
-                    <i class="bi bi-card-checklist me-2"></i>Additional Information (4Ps, Homeroom, Brigada)
+                <div class="card-header bg-white py-3 rounded-top">
+                    <span class="fw-bold"><i class="bi bi-card-checklist me-2" style="color: var(--primary);"></i>Additional Information (4Ps, Homeroom, Brigada)</span>
                 </div>
                 <div class="card-body">
                     <div class="row g-3">
@@ -144,9 +144,9 @@
 
             <!-- Children Information -->
             <div class="card mb-4">
-                <div class="card-header bg-info text-dark py-3 rounded-top d-flex justify-content-between align-items-center" style="border-radius: 16px 16px 0 0 !important;">
-                    <div><i class="bi bi-people-fill me-2"></i>Enrolled Children</div>
-                    <button type="button" class="btn btn-sm btn-dark" onclick="addChildRow()">
+                <div class="card-header bg-white py-3 rounded-top d-flex justify-content-between align-items-center">
+                    <span class="fw-bold"><i class="bi bi-people-fill me-2" style="color: var(--primary);"></i>Enrolled Children</span>
+                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="addChildRow()">
                         <i class="bi bi-plus-lg"></i> Add Child
                     </button>
                 </div>

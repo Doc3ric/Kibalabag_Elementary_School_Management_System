@@ -14,17 +14,17 @@
             </a>
             <div class="d-flex gap-2">
                 @if(!$payment->isVoided())
-                    <a href="{{ route('print.receipt', $payment) }}" target="_blank" class="btn btn-sm btn-success">
+                    <a href="{{ route('print.receipt', $payment) }}" target="_blank" class="btn btn-sm btn-outline-secondary">
                         <i class="bi bi-printer"></i> Print Receipt
                     </a>
-                    <a href="{{ route('print.certification', $payment) }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                    <a href="{{ route('print.certification', $payment) }}" target="_blank" class="btn btn-sm btn-outline-secondary">
                         <i class="bi bi-file-earmark-text"></i> Certification
                     </a>
                     <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#voidModal">
                         <i class="bi bi-x-circle"></i> Void Payment
                     </button>
                 @else
-                    <span class="badge bg-secondary fs-6 py-2 px-3"><i class="bi bi-slash-circle me-1"></i> VOIDED</span>
+                    <span class="status-badge status-badge-danger fs-6 py-2 px-3"><i class="bi bi-slash-circle me-1"></i> VOIDED</span>
                 @endif
             </div>
         </div>
@@ -33,7 +33,7 @@
             @if($payment->isVoided())
                 <!-- Void Watermark -->
                 <div class="position-absolute w-100 h-100 d-flex align-items-center justify-content-center" style="pointer-events: none; z-index: 10;">
-                    <div style="font-size: 6rem; color: rgba(220, 53, 69, 0.15); font-weight: 900; transform: rotate(-30deg); letter-spacing: 10px;">VOIDED</div>
+                    <div style="font-size: 6rem; color: rgba(163, 45, 45, 0.15); font-weight: 900; transform: rotate(-30deg); letter-spacing: 10px;">VOIDED</div>
                 </div>
             @endif
 
@@ -43,7 +43,7 @@
                     <h2 class="mb-1 text-dark fw-bold">{{ $peso($payment->total_amount) }}</h2>
                     <div class="text-muted">Total Amount Paid</div>
                     <div class="mt-2">
-                        <span class="badge bg-{{ $payment->status_badge_class }}">{{ $payment->isVoided() ? 'Voided' : $payment->payment_status }}</span>
+                        <span class="status-badge status-badge-{{ $payment->isVoided() ? 'danger' : strtolower($payment->payment_status) == 'paid' ? 'success' : (strtolower($payment->payment_status) == 'partial' ? 'warning' : 'danger') }}">{{ $payment->isVoided() ? 'Voided' : $payment->payment_status }}</span>
                     </div>
                 </div>
 
@@ -82,15 +82,15 @@
                         <ul class="list-group list-group-flush mb-3">
                             <li class="list-group-item px-0 d-flex justify-content-between border-0 pb-1">
                                 <span class="text-muted">SPTA Membership (Mandatory)</span>
-                                <span class="fw-bold text-primary">{{ $peso($payment->amount_paid) }}</span>
+                                <span class="fw-bold text-dark">{{ $peso($payment->amount_paid) }}</span>
                             </li>
                             <li class="list-group-item px-0 d-flex justify-content-between border-0 pb-1">
                                 <span class="text-muted">Learner Fee (Voluntary Donation)</span>
-                                <span class="fw-bold text-info">{{ $peso($payment->learner_fee) }}</span>
+                                <span class="fw-bold text-dark">{{ $peso($payment->learner_fee) }}</span>
                             </li>
                             <li class="list-group-item px-0 d-flex justify-content-between border-top pt-2 mt-2 bg-transparent">
                                 <span class="fw-bold text-dark">Total</span>
-                                <span class="fw-bold fs-5 text-success">{{ $peso($payment->total_amount) }}</span>
+                                <span class="fw-bold fs-5 text-dark">{{ $peso($payment->total_amount) }}</span>
                             </li>
                         </ul>
                         <div class="bg-light rounded p-3 text-center border">

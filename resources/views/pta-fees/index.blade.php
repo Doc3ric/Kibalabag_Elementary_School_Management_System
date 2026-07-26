@@ -15,8 +15,8 @@
 <div class="card mb-3">
     <div class="card-header d-flex align-items-center gap-2">
         <span class="fw-600">SY {{ $year->name }}</span>
-        @if($year->is_active)<span class="badge badge-paid ms-1">Active</span>@endif
-        @if($year->is_archived)<span class="badge bg-secondary ms-1">Archived</span>@endif
+        @if($year->is_active)<span class="status-badge status-badge-success ms-1">Active</span>@endif
+        @if($year->is_archived)<span class="status-badge status-badge-neutral ms-1">Archived</span>@endif
     </div>
     <div class="card-body p-0">
         <table class="table table-hover mb-0">
@@ -28,7 +28,7 @@
             @foreach($fees as $fee)
             <tr>
                 <td class="fw-500">{{ $fee->description }}</td>
-                <td class="fw-700 text-primary">₱{{ number_format($fee->amount, 2) }}</td>
+                <td class="fw-700 text-dark">₱{{ number_format($fee->amount, 2) }}</td>
                 <td style="font-size:.78rem;color:#64748b;">{{ $fee->created_at->format('M d, Y') }}</td>
                 @if(!$year->is_archived)
                 <td class="text-end">
@@ -52,8 +52,11 @@
 
 @if($schoolYears->pluck('ptaFees')->flatten()->isEmpty())
     <div class="card">
-        <div class="card-body text-center py-5 text-muted">
-            <i class="bi bi-tag display-5 d-block mb-2"></i>No fees set up yet. Click "Add Fee" to create one.
+        <div class="card-body">
+            <div class="empty-state">
+                <i class="bi bi-tag fs-2"></i>
+                <div>No fees set up yet. Click "Add Fee" to create one.</div>
+            </div>
         </div>
     </div>
 @endif

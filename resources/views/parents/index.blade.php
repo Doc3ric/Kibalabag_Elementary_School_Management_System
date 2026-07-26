@@ -36,7 +36,7 @@
                 <i class="bi bi-trash"></i> Show Deleted
             </a>
         @endif
-        <a href="{{ route('parents.export', request()->all()) }}" class="btn btn-sm btn-success">
+        <a href="{{ route('parents.export', request()->all()) }}" class="btn btn-sm btn-outline-primary">
             <i class="bi bi-file-earmark-excel me-1"></i>Export
         </a>
         <a href="{{ route('parents.create') }}" class="btn btn-sm btn-primary">
@@ -53,11 +53,11 @@
                     <tr>
                         <th>Name</th>
                         <th>School Year</th>
-                        <th>Children Enrolled</th>
+                        <th class="fw-bold text-dark">Children Enrolled</th>
                         <th>Contact Number</th>
                         <th>Status</th>
                         @if(!request('show_deleted'))
-                            <th>SPTA Payment Status</th>
+                            <th class="fw-bold text-dark">SPTA Payment Status</th>
                         @endif
                         <th>Actions</th>
                     </tr>
@@ -70,52 +70,58 @@
                                 {{ $p->full_name }}
                             </a>
                             @if($p->is_4ps)
-                                <span class="badge bg-success ms-1" title="4Ps Beneficiary">4Ps</span>
+                                <span class="status-badge status-badge-neutral ms-1" title="4Ps Beneficiary">4Ps</span>
                             @endif
                             @if($p->trashed())
-                                <span class="badge bg-secondary ms-1">Deleted</span>
+                                <span class="status-badge status-badge-danger ms-1">Deleted</span>
                             @endif
                         </td>
                         <td>SY {{ $p->schoolYear->name }}</td>
-                        <td>
+                        <td class="fw-bold">
                             @if($p->children->count())
-                                <span class="badge bg-info text-dark">{{ $p->children->count() }} learner(s)</span>
+                                <span class="status-badge status-badge-neutral">{{ $p->children->count() }} learner(s)</span>
                             @else
-                                <span class="text-muted small">None</span>
+                                <span class="status-badge status-badge-neutral">None</span>
                             @endif
                         </td>
                         <td>{{ $p->contact_number ?? '—' }}</td>
                         <td>
                             @if($p->paid_homeroom)
-                                <span class="badge bg-success" title="Homeroom Paid">HR Paid</span>
+                                <span class="status-badge status-badge-success" title="Homeroom Paid">HR Paid</span>
                             @else
-                                <span class="badge bg-secondary" title="Homeroom Unpaid">HR Unpaid</span>
+                                <span class="status-badge status-badge-danger" title="Homeroom Unpaid">HR Unpaid</span>
                             @endif
 
                             @if($p->is_4ps)
                                 @php
                                     $completedCount = is_array($p->brigada_months) ? count($p->brigada_months) : 0;
+                                    $bBadge = $completedCount == 12 ? 'success' : ($completedCount > 0 ? 'warning' : 'danger');
                                 @endphp
-                                <span class="badge bg-info text-dark ms-1" title="Brigada Months">Brigada: {{ $completedCount }}/12</span>
+                                <span class="status-badge status-badge-{{ $bBadge }} ms-1" title="Brigada Months">Brigada: {{ $completedCount }}/12</span>
                             @else
                                 @if($p->brigada_completed)
-                                    <span class="badge bg-success ms-1" title="Brigada Completed">Brigada: Done</span>
+                                    <span class="status-badge status-badge-success ms-1" title="Brigada Completed">Brigada: Done</span>
                                 @else
-                                    <span class="badge bg-warning text-dark ms-1" title="Brigada Pending">Brigada: Pending</span>
+                                    <span class="status-badge status-badge-danger ms-1" title="Brigada Pending">Brigada: Pending</span>
                                 @endif
                             @endif
                         </td>
                         
                         @if(!request('show_deleted'))
-                        <td>
+                        <td class="fw-bold">
                             @if($fee && $p->school_year_id == $fee->school_year_id)
-                                @php $st = $paymentMap[$p->id]['status'] ?? 'Unpaid'; @endphp
-                                <span class="badge badge-{{ strtolower($st) }}">{{ $st }}</span>
+                                @php 
+                                    $st = $paymentMap[$p->id]['status'] ?? 'Unpaid'; 
+                                    $stBadge = 'danger';
+                                    if ($st === 'Paid') $stBadge = 'success';
+                                    elseif ($st === 'Partial') $stBadge = 'warning';
+                                @endphp
+                                <span class="status-badge status-badge-{{ $stBadge }}">{{ $st }}</span>
                                 @if($st === 'Partial')
                                     <div class="text-danger small fw-600 mt-1">Bal: {{ $peso($paymentMap[$p->id]['balance']) }}</div>
                                 @endif
                             @else
-                                <span class="text-muted small">N/A</span>
+                                <span class="status-badge status-badge-neutral">N/A</span>
                             @endif
                         </td>
                         @endif
@@ -124,7 +130,7 @@
                             @if($p->trashed())
                                 <form action="{{ route('parents.restore', $p->id) }}" method="POST" class="d-inline">
                                     @csrf
-                                    <button class="btn btn-sm btn-outline-success" onclick="return confirm('Restore this parent?')">
+                                    <button class="btn btn-sm btn-outline-primary" onclick="return confirm('Restore this parent?')">
                                         <i class="bi bi-arrow-counterclockwise"></i> Restore
                                     </button>
                                 </form>
@@ -133,7 +139,7 @@
                                     <i class="bi bi-pencil"></i> Edit
                                 </a>
                                 @if($fee && ($paymentMap[$p->id]['balance'] ?? 0) > 0)
-                                    <a href="{{ route('payments.create', ['parent_id' => $p->id]) }}" class="btn btn-sm btn-outline-success" title="Record Payment">
+                                    <a href="{{ route('payments.create', ['parent_id' => $p->id]) }}" class="btn btn-sm btn-outline-primary" title="Record Payment">
                                         <i class="bi bi-cash"></i> Pay
                                     </a>
                                 @endif
@@ -149,9 +155,11 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="7" class="text-center py-5 text-muted">
-                            <i class="bi bi-inbox fs-2 d-block mb-2"></i>
-                            No parents/guardians found.
+                        <td colspan="7">
+                            <div class="empty-state">
+                                <i class="bi bi-inbox fs-2"></i>
+                                <div>No parents/guardians found.</div>
+                            </div>
                         </td>
                     </tr>
                     @endforelse

@@ -13,8 +13,8 @@
                 <i class="bi bi-arrow-left"></i> Back to Payments
             </a>
             @if(session('new_payment_id'))
-                <a href="{{ route('print.receipt', session('new_payment_id')) }}" target="_blank" class="btn btn-sm btn-success fw-bold">
-                    <i class="bi bi-printer-fill me-1"></i> Print Last Receipt
+                <a href="{{ route('print.receipt', session('new_payment_id')) }}" target="_blank" class="btn btn-sm btn-primary fw-bold">
+                    <i class="bi bi-printer me-1"></i>Print Receipt
                 </a>
             @endif
         </div>
