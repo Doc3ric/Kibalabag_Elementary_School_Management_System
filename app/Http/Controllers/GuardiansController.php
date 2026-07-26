@@ -28,8 +28,10 @@ class GuardiansController extends Controller
             )
             ->when($request->search, fn ($q) =>
                 $q->where(fn ($s) =>
-                    $s->where('last_name',  'like', '%' . $request->search . '%')
-                      ->orWhere('first_name','like', '%' . $request->search . '%')
+                    $s->where('father_last_name',  'like', '%' . $request->search . '%')
+                      ->orWhere('mother_last_name',  'like', '%' . $request->search . '%')
+                      ->orWhere('father_first_name','like', '%' . $request->search . '%')
+                      ->orWhere('mother_first_name','like', '%' . $request->search . '%')
                 )
             );
 
@@ -37,7 +39,8 @@ class GuardiansController extends Controller
             $query->onlyTrashed();
         }
 
-        $parents = $query->orderBy('last_name')->orderBy('first_name')
+        $parents = $query->orderByRaw('COALESCE(father_last_name, mother_last_name) ASC')
+                         ->orderByRaw('COALESCE(father_first_name, mother_first_name) ASC')
                          ->paginate(25)->withQueryString();
 
         // Attach current fee for badge display
@@ -81,17 +84,20 @@ class GuardiansController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'last_name'      => 'required|string|max:100',
-            'first_name'     => 'required|string|max:100',
-            'middle_name'    => 'nullable|string|max:100',
-            'contact_number' => 'nullable|string|max:20',
-            'address'        => 'nullable|string|max:255',
-            'school_year_id' => 'required|exists:school_years,id',
-            'is_4ps'         => 'nullable|boolean',
-            'paid_homeroom'  => 'nullable|boolean',
-            'brigada_completed' => 'nullable|boolean',
-            'brigada_months' => 'nullable|array',
-            'brigada_months.*' => 'string',
+            'father_last_name'   => 'nullable|required_without:mother_last_name|string|max:100',
+            'father_first_name'  => 'nullable|required_without:mother_first_name|string|max:100',
+            'father_middle_name' => 'nullable|string|max:100',
+            'mother_last_name'   => 'nullable|required_without:father_last_name|string|max:100',
+            'mother_first_name'  => 'nullable|required_without:father_first_name|string|max:100',
+            'mother_middle_name' => 'nullable|string|max:100',
+            'contact_number'     => 'nullable|string|max:20',
+            'address'            => 'nullable|string|max:255',
+            'school_year_id'     => 'required|exists:school_years,id',
+            'is_4ps'             => 'nullable|boolean',
+            'paid_homeroom'      => 'nullable|boolean',
+            'brigada_completed'  => 'nullable|boolean',
+            'brigada_months'     => 'nullable|array',
+            'brigada_months.*'   => 'string',
             // Children rows
             'children'                     => 'nullable|array',
             'children.*.last_name'         => 'required_with:children|string|max:100',
@@ -99,19 +105,27 @@ class GuardiansController extends Controller
             'children.*.middle_name'       => 'nullable|string|max:100',
             'children.*.grade_level'       => 'required_with:children|in:kinder,1,2,3,4,5,6',
             'children.*.section_id'        => 'required_with:children|exists:sections,id',
+        ], [
+            'father_last_name.required_without' => 'Please provide at least the Father\'s or Mother\'s name.',
+            'father_first_name.required_without' => 'Please provide at least the Father\'s or Mother\'s name.',
+            'mother_last_name.required_without' => 'Please provide at least the Father\'s or Mother\'s name.',
+            'mother_first_name.required_without' => 'Please provide at least the Father\'s or Mother\'s name.',
         ]);
 
         $guardian = Guardian::create([
-            'last_name'      => $data['last_name'],
-            'first_name'     => $data['first_name'],
-            'middle_name'    => $data['middle_name'] ?? null,
-            'contact_number' => $data['contact_number'] ?? null,
-            'address'        => $data['address'] ?? null,
-            'school_year_id' => $data['school_year_id'],
-            'is_4ps'         => $data['is_4ps'] ?? false,
-            'paid_homeroom'  => $data['paid_homeroom'] ?? false,
-            'brigada_completed' => $data['brigada_completed'] ?? false,
-            'brigada_months' => $data['brigada_months'] ?? [],
+            'father_last_name'   => $data['father_last_name'] ?? null,
+            'father_first_name'  => $data['father_first_name'] ?? null,
+            'father_middle_name' => $data['father_middle_name'] ?? null,
+            'mother_last_name'   => $data['mother_last_name'] ?? null,
+            'mother_first_name'  => $data['mother_first_name'] ?? null,
+            'mother_middle_name' => $data['mother_middle_name'] ?? null,
+            'contact_number'     => $data['contact_number'] ?? null,
+            'address'            => $data['address'] ?? null,
+            'school_year_id'     => $data['school_year_id'],
+            'is_4ps'             => $data['is_4ps'] ?? false,
+            'paid_homeroom'      => $data['paid_homeroom'] ?? false,
+            'brigada_completed'  => $data['brigada_completed'] ?? false,
+            'brigada_months'     => $data['brigada_months'] ?? [],
         ]);
 
         // Create linked children
@@ -156,17 +170,25 @@ class GuardiansController extends Controller
     public function update(Request $request, Guardian $parent)
     {
         $data = $request->validate([
-            'last_name'      => 'required|string|max:100',
-            'first_name'     => 'required|string|max:100',
-            'middle_name'    => 'nullable|string|max:100',
-            'contact_number' => 'nullable|string|max:20',
-            'address'        => 'nullable|string|max:255',
-            'school_year_id' => 'required|exists:school_years,id',
-            'is_4ps'         => 'nullable|boolean',
-            'paid_homeroom'  => 'nullable|boolean',
-            'brigada_completed' => 'nullable|boolean',
-            'brigada_months' => 'nullable|array',
-            'brigada_months.*' => 'string',
+            'father_last_name'   => 'nullable|required_without:mother_last_name|string|max:100',
+            'father_first_name'  => 'nullable|required_without:mother_first_name|string|max:100',
+            'father_middle_name' => 'nullable|string|max:100',
+            'mother_last_name'   => 'nullable|required_without:father_last_name|string|max:100',
+            'mother_first_name'  => 'nullable|required_without:father_first_name|string|max:100',
+            'mother_middle_name' => 'nullable|string|max:100',
+            'contact_number'     => 'nullable|string|max:20',
+            'address'            => 'nullable|string|max:255',
+            'school_year_id'     => 'required|exists:school_years,id',
+            'is_4ps'             => 'nullable|boolean',
+            'paid_homeroom'      => 'nullable|boolean',
+            'brigada_completed'  => 'nullable|boolean',
+            'brigada_months'     => 'nullable|array',
+            'brigada_months.*'   => 'string',
+        ], [
+            'father_last_name.required_without' => 'Please provide at least the Father\'s or Mother\'s name.',
+            'father_first_name.required_without' => 'Please provide at least the Father\'s or Mother\'s name.',
+            'mother_last_name.required_without' => 'Please provide at least the Father\'s or Mother\'s name.',
+            'mother_first_name.required_without' => 'Please provide at least the Father\'s or Mother\'s name.',
         ]);
 
         $parent->update(array_merge($data, [

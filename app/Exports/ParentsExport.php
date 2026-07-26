@@ -29,7 +29,8 @@ class ParentsExport implements FromCollection, WithHeadings, WithMapping, Should
     public function headings(): array
     {
         return [
-            'Parent/Guardian Name',
+            'Father\'s Name',
+            'Mother\'s Name',
             'School Year',
             'Contact Number',
             '4Ps Beneficiary',
@@ -49,7 +50,8 @@ class ParentsExport implements FromCollection, WithHeadings, WithMapping, Should
         }
 
         return [
-            $parent->full_name,
+            $parent->father_last_name ? ($parent->father_last_name . ', ' . $parent->father_first_name) : '—',
+            $parent->mother_last_name ? ($parent->mother_last_name . ', ' . $parent->mother_first_name) : '—',
             'SY ' . ($parent->schoolYear->name ?? ''),
             $parent->contact_number,
             $parent->is_4ps ? 'Yes' : 'No',

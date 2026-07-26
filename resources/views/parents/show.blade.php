@@ -42,6 +42,14 @@
 
                 <ul class="list-group list-group-flush small">
                     <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span class="text-muted">Father's Name:</span>
+                        <span class="fw-500">{{ $parent->father_last_name ? ($parent->father_first_name . ' ' . $parent->father_last_name) : '—' }}</span>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span class="text-muted">Mother's Name:</span>
+                        <span class="fw-500">{{ $parent->mother_last_name ? ($parent->mother_first_name . ' ' . $parent->mother_last_name) : '—' }}</span>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between">
                         <span class="text-muted">School Year:</span>
                         <span class="fw-500">SY {{ $parent->schoolYear->name }}</span>
                     </li>

@@ -131,7 +131,7 @@ class ReportsController extends Controller
             $parents = Guardian::with(['children.section', 'payments' => fn($q) => $q->where('pta_fee_id', $fee->id)->whereNull('voided_at')])
                 ->where('school_year_id', $selectedYear->id)
                 ->whereNotIn('id', $paidParentIds)
-                ->orderBy('last_name')
+                ->orderByRaw('COALESCE(father_last_name, mother_last_name) ASC')
                 ->get();
         }
 
@@ -179,7 +179,7 @@ class ReportsController extends Controller
         if ($selectedYear) {
             $parents = Guardian::with('children.section')
                 ->where('school_year_id', $selectedYear->id)
-                ->orderBy('last_name')
+                ->orderByRaw('COALESCE(father_last_name, mother_last_name) ASC')
                 ->get();
         }
 
@@ -198,7 +198,7 @@ class ReportsController extends Controller
             $parents = Guardian::with('children.section')
                 ->where('school_year_id', $selectedYear->id)
                 ->where('is_4ps', true)
-                ->orderBy('last_name')
+                ->orderByRaw('COALESCE(father_last_name, mother_last_name) ASC')
                 ->get();
         }
 
@@ -216,7 +216,7 @@ class ReportsController extends Controller
         if ($selectedYear) {
             $parents = Guardian::with('children.section')
                 ->where('school_year_id', $selectedYear->id)
-                ->orderBy('last_name')
+                ->orderByRaw('COALESCE(father_last_name, mother_last_name) ASC')
                 ->get();
         }
 

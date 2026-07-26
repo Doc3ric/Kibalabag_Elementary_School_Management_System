@@ -121,12 +121,15 @@ class SchoolYearsController extends Controller
                 if (count($childrenToPromote) === 0) continue; // Parent only had graduates, do not copy parent.
 
                 $newParent = Guardian::create([
-                    'last_name'      => $p->last_name,
-                    'first_name'     => $p->first_name,
-                    'middle_name'    => $p->middle_name,
-                    'contact_number' => $p->contact_number,
-                    'address'        => $p->address,
-                    'school_year_id' => $targetYear->id,
+                    'father_last_name'   => $p->father_last_name,
+                    'father_first_name'  => $p->father_first_name,
+                    'father_middle_name' => $p->father_middle_name,
+                    'mother_last_name'   => $p->mother_last_name,
+                    'mother_first_name'  => $p->mother_first_name,
+                    'mother_middle_name' => $p->mother_middle_name,
+                    'contact_number'     => $p->contact_number,
+                    'address'            => $p->address,
+                    'school_year_id'     => $targetYear->id,
                 ]);
                 $parentCount++;
 

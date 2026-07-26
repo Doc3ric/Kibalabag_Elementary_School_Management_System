@@ -17,22 +17,53 @@
             @csrf
             @method('PUT')
 
+            @if ($errors->has('father_last_name') || $errors->has('mother_last_name'))
+                <div class="alert alert-danger mb-4">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    {{ $errors->first('father_last_name') ?? $errors->first('mother_last_name') }}
+                </div>
+            @endif
+
             <div class="card mb-4">
+                <div class="card-header bg-primary text-white py-3 rounded-top" style="border-radius: 16px 16px 0 0 !important;">
+                    <i class="bi bi-person-badge me-2"></i>Parent / Guardian Information (Fill out Father, Mother, or Both)
+                </div>
                 <div class="card-body">
+                    
+                    <h6 class="fw-bold text-primary border-bottom pb-2 mb-3">Father's Information</h6>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label">Father Last Name</label>
+                            <input type="text" name="father_last_name" class="form-control" value="{{ old('father_last_name', $parent->father_last_name) }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Father First Name</label>
+                            <input type="text" name="father_first_name" class="form-control" value="{{ old('father_first_name', $parent->father_first_name) }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Father Middle Name</label>
+                            <input type="text" name="father_middle_name" class="form-control" value="{{ old('father_middle_name', $parent->father_middle_name) }}">
+                        </div>
+                    </div>
+
+                    <h6 class="fw-bold text-primary border-bottom pb-2 mb-3">Mother's Information</h6>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label">Mother Last Name</label>
+                            <input type="text" name="mother_last_name" class="form-control" value="{{ old('mother_last_name', $parent->mother_last_name) }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Mother First Name</label>
+                            <input type="text" name="mother_first_name" class="form-control" value="{{ old('mother_first_name', $parent->mother_first_name) }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Mother Middle Name</label>
+                            <input type="text" name="mother_middle_name" class="form-control" value="{{ old('mother_middle_name', $parent->mother_middle_name) }}">
+                        </div>
+                    </div>
+
+                    <h6 class="fw-bold text-primary border-bottom pb-2 mb-3">Contact Details</h6>
                     <div class="row g-3">
-                        <div class="col-md-4">
-                            <label class="form-label text-danger">Last Name *</label>
-                            <input type="text" name="last_name" class="form-control" value="{{ old('last_name', $parent->last_name) }}" required>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label text-danger">First Name *</label>
-                            <input type="text" name="first_name" class="form-control" value="{{ old('first_name', $parent->first_name) }}" required>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Middle Name</label>
-                            <input type="text" name="middle_name" class="form-control" value="{{ old('middle_name', $parent->middle_name) }}">
-                        </div>
-                        
                         <div class="col-md-6">
                             <label class="form-label">Contact Number</label>
                             <input type="text" name="contact_number" class="form-control" value="{{ old('contact_number', $parent->contact_number) }}">

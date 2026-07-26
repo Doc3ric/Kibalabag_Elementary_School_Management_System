@@ -15,9 +15,12 @@ class Guardian extends Model
     protected $table = 'parents';
 
     protected $fillable = [
-        'last_name',
-        'first_name',
-        'middle_name',
+        'father_last_name',
+        'father_first_name',
+        'father_middle_name',
+        'mother_last_name',
+        'mother_first_name',
+        'mother_middle_name',
         'contact_number',
         'address',
         'school_year_id',
@@ -53,14 +56,28 @@ class Guardian extends Model
 
     // ── Accessors ──────────────────────────────────────────────────────────────
 
-    /** "DE LA CRUZ, Juan A." */
+    /** "ALENTON, Joseph A. & MARIA B." */
     public function getFullNameAttribute(): string
     {
-        $name = strtoupper($this->last_name) . ', ' . $this->first_name;
-        if ($this->middle_name) {
-            $name .= ' ' . substr($this->middle_name, 0, 1) . '.';
+        $names = [];
+        
+        if ($this->father_last_name && $this->father_first_name) {
+            $f = strtoupper($this->father_last_name) . ', ' . $this->father_first_name;
+            if ($this->father_middle_name) {
+                $f .= ' ' . substr($this->father_middle_name, 0, 1) . '.';
+            }
+            $names[] = $f;
         }
-        return $name;
+
+        if ($this->mother_last_name && $this->mother_first_name) {
+            $m = strtoupper($this->mother_last_name) . ', ' . $this->mother_first_name;
+            if ($this->mother_middle_name) {
+                $m .= ' ' . substr($this->mother_middle_name, 0, 1) . '.';
+            }
+            $names[] = $m;
+        }
+
+        return count($names) > 0 ? implode(' & ', $names) : 'Unknown Guardian';
     }
 
     // ── Payment helpers ────────────────────────────────────────────────────────
@@ -107,5 +124,20 @@ class Guardian extends Model
     public function suggestedLearnerFee(): float
     {
         return $this->children()->count() * 100.0;
+    }
+
+    protected static function booted()
+    {
+        static::deleting(function (Guardian $guardian) {
+            foreach ($guardian->children()->get() as $child) {
+                $child->delete();
+            }
+        });
+
+        static::restoring(function (Guardian $guardian) {
+            foreach ($guardian->children()->onlyTrashed()->get() as $child) {
+                $child->restore();
+            }
+        });
     }
 }

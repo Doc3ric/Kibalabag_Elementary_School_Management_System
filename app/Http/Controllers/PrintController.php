@@ -40,7 +40,7 @@ class PrintController extends Controller
         $parents = Guardian::with(['children.section', 'payments' => fn($q) => $q->where('pta_fee_id', $fee?->id)->whereNull('voided_at')])
             ->where('school_year_id', $schoolYear->id)
             ->whereHas('children', fn ($q) => $q->where('section_id', $section->id))
-            ->orderBy('last_name')
+            ->orderByRaw('COALESCE(father_last_name, mother_last_name) ASC')
             ->get();
 
         $schoolName = config('app.school_name', 'PTA Elementary School');

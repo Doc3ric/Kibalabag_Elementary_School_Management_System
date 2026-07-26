@@ -27,15 +27,18 @@ class PaymentsController extends Controller
         $sections    = Section::orderBy('grade_level')->orderBy('name')->get();
 
         $query = Payment::with(['guardian.schoolYear', 'ptaFee'])
+            ->whereHas('guardian')
             ->when($request->school_year_id, fn ($q) =>
                 $q->whereHas('guardian', fn ($g) => $g->where('school_year_id', $request->school_year_id))
             )
             ->when($request->status, fn ($q) => $q->where('payment_status', $request->status))
             ->when($request->or_number, fn ($q) => $q->where('or_number', 'like', '%' . $request->or_number . '%'))
             ->when($request->search, fn ($q) =>
-                $q->whereHas('guardian', fn ($g) =>
-                    $g->where('last_name',  'like', '%' . $request->search . '%')
-                      ->orWhere('first_name','like', '%' . $request->search . '%')
+                $q->whereHas('guardian', fn ($g) => 
+                    $g->where('father_last_name',  'like', '%' . $request->search . '%')
+                      ->orWhere('mother_last_name',  'like', '%' . $request->search . '%')
+                      ->orWhere('father_first_name','like', '%' . $request->search . '%')
+                      ->orWhere('mother_first_name','like', '%' . $request->search . '%')
                 )
             );
 
@@ -65,7 +68,7 @@ class PaymentsController extends Controller
 
         $parents = Guardian::with(['children.section', 'payments' => fn($q) => $q->where('pta_fee_id', $fee?->id)->whereNull('voided_at')])
             ->where('school_year_id', $activeYear?->id)
-            ->orderBy('last_name')
+            ->orderByRaw('COALESCE(father_last_name, mother_last_name) ASC')
             ->get();
 
         // Pre-compute balance data to avoid N+1 in view

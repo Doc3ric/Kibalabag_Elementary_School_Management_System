@@ -118,7 +118,7 @@ class ReportsPdfController extends Controller
             $parents = Guardian::with(['children.section', 'payments' => fn($q) => $q->where('pta_fee_id', $fee->id)->whereNull('voided_at')])
                 ->where('school_year_id', $selectedYear->id)
                 ->whereNotIn('id', $paidParentIds)
-                ->orderBy('last_name')
+                ->orderByRaw('COALESCE(father_last_name, mother_last_name) ASC')
                 ->get();
         }
 
